@@ -1,0 +1,7 @@
+{
+    "version": "1.0",
+    "mode": "warn",
+    "denied_capabilities": ["subprocess"],
+    "required_capabilities": [],
+    "max_risk_level": "medium"
+}

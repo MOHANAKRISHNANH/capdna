@@ -1,0 +1,54 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "name": "Attach to Chrome",
+            "port": 9222,
+            "request": "attach",
+            "type": "chrome",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "capdna analyze .",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "capdna.cli",
+            "args": [
+                "analyze",
+                "."
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "capdna diff",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "capdna.cli",
+            "args": [
+                "diff",
+                "dna_v1.json",
+                "dna_v2.json"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "tests/",
+                "-v"
+            ],
+            "console": "integratedTerminal"
+        }
+    ]
+}

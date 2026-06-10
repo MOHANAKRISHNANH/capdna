@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "fingerprint": "42087df0f114498a",
+  "generated_at": "2026-06-09T15:39:42.426071+00:00",
+  "root": "D:\\capDNA",
+  "languages": [
+    "python"
+  ],
+  "files_analyzed": 17,
+  "capabilities": [
+    "filesystem",
+    "crypto"
+  ],
+  "capability_graph": {
+    "filesystem": [
+      {
+        "file": ".\\capdna\\cli.py",
+        "evidence": "from pathlib import ...",
+        "line": 14
+      },
+      {
+        "file": ".\\capdna\\analyzers\\go_analyzer.py",
+        "evidence": "from pathlib import ...",
+        "line": 9
+      },
+      {
+        "file": ".\\capdna\\analyzers\\python_analyzer.py",
+        "evidence": "from pathlib import ...",
+        "line": 15
+      },
+      {
+        "file": ".\\capdna\\engines\\capability.py",
+        "evidence": "os.path.abspath()",
+        "line": 95
+      },
+      {
+        "file": ".\\capdna\\engines\\capability_engine.py",
+        "evidence": "os.path.abspath()",
+        "line": 95
+      },
+      {
+        "file": ".\\capdna\\engines\\dna_generator.py",
+        "evidence": "from pathlib import ...",
+        "line": 14
+      },
+      {
+        "file": ".\\capdna\\engines\\policy_engine.py",
+        "evidence": "from pathlib import ...",
+        "line": 21
+      }
+    ],
+    "crypto": [
+      {
+        "file": ".\\capdna\\engines\\dna_generator.py",
+        "evidence": "import hashlib",
+        "line": 11
+      }
+    ]
+  },
+  "summary": {
+    "total_capabilities": 2,
+    "risk_level": "medium"
+  }
+}

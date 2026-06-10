@@ -1,0 +1,30 @@
+name: CapDNA Policy Check
+
+on: [push, pull_request]
+
+jobs:
+  capdna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CapDNA
+        run: pip install -e .
+
+      - name: Analyze capabilities
+        run: capdna analyze . --json-only > dna.json
+
+      - name: Upload DNA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: capability-dna
+          path: dna.json
+
+      - name: Enforce policy
+        run: capdna enforce --json-only
+        # Exits with code 1 and fails the pipeline if policy is violated
